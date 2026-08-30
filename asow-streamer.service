@@ -1,0 +1,31 @@
+[Unit]
+Description=ASOW OAK-D SR RTSP Streamer
+# 네트워크가 준비된 뒤 시작
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# SERVER_IP / ROBOT_ID 는 코드가 아닌 EnvironmentFile로 주입 (하드코딩 금지)
+# TODO: 한이음 계정 발급 후 실제 고정 IP로 교체 (파일 내 SERVER_IP 값 수정)
+EnvironmentFile=/etc/asow/asow-streamer.env
+
+# 배포 경로에 맞게 WorkingDirectory / ExecStart 를 조정하세요.
+WorkingDirectory=/opt/asow/ASOW_robot
+ExecStart=/usr/bin/python3 /opt/asow/ASOW_robot/oakd_rtsp_streamer.py
+
+# 실패 시 자동 재시작 (스크립트 자체도 auto-restart ON 이지만, 프로세스 사망 대비 이중 안전장치)
+Restart=on-failure
+RestartSec=3
+
+# 종료 시 SIGTERM -> (미종료 시) SIGKILL. 스크립트가 SIGTERM 을 안전 종료 핸들러로 처리.
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# OAK-D SR USB 접근을 위해 필요 시 사용자/그룹 조정
+# User=asow
+# Group=plugdev
+
+[Install]
+WantedBy=multi-user.target

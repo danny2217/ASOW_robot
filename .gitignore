@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 실제 환경변수 파일(자격/IP 포함) - 예시 파일만 커밋
+asow-streamer.env
+/etc/asow/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

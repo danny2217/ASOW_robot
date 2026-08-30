@@ -1,0 +1,12 @@
+# OAK-D SR RTSP 스트리머 파이썬 의존성
+# 라즈베리파이(Ubuntu, aarch64)에서 설치:
+#   python3 -m pip install -r requirements.txt
+#
+# 시스템 패키지 FFmpeg 는 pip가 아닌 apt로 설치한다:
+#   sudo apt-get update && sudo apt-get install -y ffmpeg
+
+# DepthAI (OAK-D SR VPU 제어 / 하드웨어 H.264 인코딩)
+depthai==2.29.0
+
+# 테스트 실행용 (선택): pip install pytest
+# pytest==8.3.3
